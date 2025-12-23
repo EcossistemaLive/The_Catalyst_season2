@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Painel de Controle Operacional - The Catalyst Experience">
+    <title>Dashboard Operacional | The Catalyst Experience</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* 1. Núcleo da Identidade Visual (Brand Core) */
+        :root {
+            /* Paleta Principal */
+            --primary-bg: #06192a;     /* Azul Petróleo - Fundo principal */
+            --card-bg: #0A243D;        /* Azul Escuro - Fundo de cards */
+            --accent-color: #00e800;   /* Verde Vibrante - Destaques */
+            
+            /* Textos */
+            --text-primary: #ffffff;
+            --text-muted: #cccccc;
+            --text-subtle: #a0a0a0;
+            
+            /* Bordas e Efeitos */
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-glow: 0 0 8px rgba(0, 232, 0, 0.7);
+            
+            /* Tipografia */
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Merriweather', serif;
+            
+            --font-size-base: 1rem;
+            --font-size-h3: 1.5rem;
+            --font-size-h2: clamp(2rem, 4vw, 2.5rem);
+            --font-size-h1: clamp(2.5rem, 5vw, 3rem);
+            
+            /* Espaçamento */
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 6rem;
+        }
+
+        /* Reset e Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--primary-bg);
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-attachment: fixed;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(6, 25, 42, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 var(--space-md);
+            justify-content: space-between;
+        }
+
+        .logo-container img {
+            height: 40px;
+            width: auto;
+        }
+
+        .project-tag {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            box-shadow: var(--accent-glow);
+        }
+
+        /* Main Container */
+        main {
+            padding-top: 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: var(--space-xl);
+            padding-left: var(--space-sm);
+            padding-right: var(--space-sm);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: var(--space-lg);
+            padding: var(--space-md) 0;
+        }
+
+        .hero h1 {
+            font-size: var(--font-size-h1);
+            margin-bottom: var(--space-sm);
+            background: linear-gradient(90deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-subtle);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: var(--space-md);
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-color: var(--accent-color);
+        }
+
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: var(--font-size-h2);
+            margin-bottom: var(--space-md);
+            border-left: 4px solid var(--accent-color);
+            padding-left: var(--space-sm);
+            color: var(--text-primary);
+        }
+
+        /* Blueprint Iframe Section */
+        .blueprint-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            transition: border-color 0.3s ease;
+        }
+
+        .blueprint-container:hover {
+            border-color: var(--accent-color);
+            box-shadow: var(--accent-glow);
+        }
+
+        .blueprint-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            margin-bottom: var(--space-xl);
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--accent-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            box-shadow: var(--accent-glow);
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--card-bg);
+            border: 3px solid var(--accent-color);
+            top: 25px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid var(--card-bg);
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent var(--card-bg);
+        }
+
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid var(--card-bg);
+            border-width: 10px 10px 10px 0;
+            border-color: transparent var(--card-bg) transparent transparent;
+        }
+
+        .right::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: var(--space-md);
+            background-color: var(--card-bg);
+            position: relative;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.02);
+        }
+
+        .timeline-date {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Departments Grid */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .dept-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: var(--space-md);
+            transition: all 0.3s ease;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .dept-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: var(--space-md);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: var(--space-sm);
+        }
+
+        .dept-icon {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-right: 1rem;
+        }
+
+        .dept-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .task-checkbox {
+            min-width: 18px;
+            height: 18px;
+            border: 2px solid var(--accent-color);
+            border-radius: 4px;
+            margin-right: 12px;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .task-checkbox i {
+            font-size: 10px;
+            color: var(--primary-bg);
+            display: none;
+        }
+
+        .task-item.completed .task-checkbox {
+            background-color: var(--accent-color);
+        }
+
+        .task-item.completed .task-checkbox i {
+            display: block;
+        }
+
+        .task-item.completed span {
+            text-decoration: line-through;
+            color: var(--text-subtle);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 8px;
+            text-transform: uppercase;
+        }
+        
+        .badge-critical {
+            background-color: rgba(255, 0, 0, 0.2);
+            color: #ff4d4d;
+            border: 1px solid #ff4d4d;
+        }
+
+        .badge-done {
+            background-color: rgba(0, 232, 0, 0.2);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+        }
+
+        /* Role Cards Styles */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .role-card {
+            background: rgba(10, 36, 61, 0.4);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 8px;
+            padding: var(--space-sm) var(--space-md);
+            transition: all 0.3s ease;
+        }
+
+        .role-card:hover {
+            background: var(--card-bg);
+            transform: translateX(5px);
+        }
+
+        .role-title {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .role-mission {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .role-action {
+            font-size: 0.9rem;
+            color: var(--text-subtle);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 0.5rem;
+        }
+
+
+        /* Risk Matrix */
+        .risk-section {
+            background: rgba(10, 36, 61, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: var(--space-md);
+        }
+
+        .risk-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .risk-item:last-child {
+            border-bottom: none;
+        }
+
+        .risk-desc {
+            flex: 1;
+        }
+
+        .risk-level {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-left: 1rem;
+        }
+
+        .level-high {
+            background-color: rgba(255, 77, 77, 0.2);
+            color: #ff4d4d;
+        }
+
+        .level-medium {
+            background-color: rgba(255, 165, 0, 0.2);
+            color: #ffa500;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: var(--space-md);
+            color: var(--text-subtle);
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+        }
+
+        /* Responsividade */
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .left::before, .right::before {
+                left: 60px;
+                border: medium solid white;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+
+            .left::after, .right::after {
+                left: 21px;
+            }
+
+            .right {
+                left: 0%;
+            }
+
+            .left::before {
+                border-color: transparent var(--card-bg) transparent transparent;
+            }
+            
+             /* Ajuste Mobile para setas dos cards */
+            .left::before {
+                 border-width: 10px 10px 10px 0;
+                 left: 60px;
+                 right: auto;
+            }
+            
+            :root {
+                --space-lg: 2rem;
+                --space-xl: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria Logo">
+        </div>
+        <div class="project-tag">
+            Operação Catalyst
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero fade-in">
+            <h1>The Catalyst Experience</h1>
+            <p>Painel de Controle Estratégico & Operacional - MVP Maio 2025</p>
+        </section>
+
+        <!-- KPIs -->
+        <section class="kpi-grid fade-in">
+            <div class="kpi-card">
+                <span class="kpi-value">A Definir</span>
+                <span class="kpi-label">Budget Máximo (Stop Loss)</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-value">MAIO</span>
+                <span class="kpi-label">Data do Evento (Dia D)</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-value">R$ 150k</span>
+                <span class="kpi-label">Ticket Mentoria (Alvo)</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-value">MVP</span>
+                <span class="kpi-label">Fase Atual (Validação)</span>
+            </div>
+        </section>
+
+        <!-- Blueprint Section (New) -->
+        <section class="blueprint-section fade-in" style="margin-bottom: var(--space-xl);">
+            <h2 class="section-title">Blueprint</h2>
+            <div class="blueprint-container">
+                <iframe loading="lazy" src="https://www.canva.com/design/DAG8SOIFUF4/3Al_FKd4K5biZYMbxKQ_wg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+                </iframe>
+            </div>
+            <p style="margin-top: 1rem; color: var(--text-subtle); font-size: 0.9rem; text-align: center;">
+                <a href="https://www.canva.com/design/DAG8SOIFUF4/3Al_FKd4K5biZYMbxKQ_wg/view?utm_content=DAG8SOIFUF4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h7f47544c20" target="_blank" rel="noopener" style="color: var(--accent-color); text-decoration: none;">
+                    <i class="fas fa-external-link-alt"></i> Abrir apresentação no Canva
+                </a>
+            </p>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section fade-in">
+            <h2 class="section-title">Roadmap Tático (Jan - Maio)</h2>
+            <div class="timeline">
+                
+                <!-- Janeiro -->
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">JANEIRO</span>
+                        <h3 class="timeline-title">Fundação & Produto</h3>
+                        <p class="timeline-desc">Definição do escopo financeiro, assinatura de contratos e extração do "Código-Fonte" do método.</p>
+                    </div>
+                </div>
+
+                <!-- Fevereiro -->
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">FEVEREIRO</span>
+                        <h3 class="timeline-title">Identidade & Autoridade</h3>
+                        <p class="timeline-desc">Marketing agressivo. Início da "Lenda" (Reality Show) e definição visual Neon/Química.</p>
+                    </div>
+                </div>
+
+                <!-- Março -->
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">MARÇO</span>
+                        <h3 class="timeline-title">Vendas & Venue</h3>
+                        <p class="timeline-desc">Abertura de carrinho (Experience), definição final do local (Metropolitan / K-Hotel / WTC) e filtro comercial.</p>
+                    </div>
+                </div>
+
+                <!-- Abril -->
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">ABRIL</span>
+                        <h3 class="timeline-title">Detalhes & Ensaios</h3>
+                        <p class="timeline-desc">Roteiro minuto-a-minuto, UX (Drinks/Cores), logística do jato e treinamento de staff.</p>
+                    </div>
+                </div>
+
+                <!-- Maio -->
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">MAIO</span>
+                        <h3 class="timeline-title">EXECUÇÃO (Dia D)</h3>
+                        <p class="timeline-desc">A Reação Química. Evento de 1 dia focado em conversão para High Ticket.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Detailed Task Cards -->
+        <section class="details-section fade-in">
+            <h2 class="section-title">Backlog Operacional por Departamento</h2>
+            
+            <div class="dept-grid">
+                
+                <!-- Card 1: Estratégia -->
+                <div class="dept-card">
+                    <div class="dept-header">
+                        <i class="fas fa-chess dept-icon"></i>
+                        <span class="dept-title">Estratégia & Financeiro</span>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item completed">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Definição do Conceito (Catalisador) <span class="badge badge-done">FEITO</span></span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Travar Budget Stop Loss <span class="badge badge-critical">PRIORIDADE</span></span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Definir estrutura Mentoria (Híbrido)</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Extração Código-Fonte (Módulos)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Marketing -->
+                <div class="dept-card">
+                    <div class="dept-header">
+                        <i class="fas fa-bullhorn dept-icon"></i>
+                        <span class="dept-title">Marketing & Branding</span>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Contratação Fábio (Via Sebrae)</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Identidade Visual (Neon/Verde/Azul)</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Gravação Reality Show (TecnoIT)</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Gestão de Haters (Sofia/Blindagem)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Logística -->
+                <div class="dept-card">
+                    <div class="dept-header">
+                        <i class="fas fa-truck-loading dept-icon"></i>
+                        <span class="dept-title">Logística & Operações</span>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Cotação Local (Metropolitan / K-Hotel / WTC)</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Contratação Welcome Drink (Gelo Seco)</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Definir ação de escassez (exemplo: reunião de emergência)</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Produção Crachás Coloridos</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Conteúdo -->
+                <div class="dept-card">
+                    <div class="dept-header">
+                        <i class="fas fa-microphone-alt dept-icon"></i>
+                        <span class="dept-title">Palco & Conteúdo</span>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Contratação/Briefing Host (Energia)</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Roteiro "3 Mentalidades" (Ibrahim)</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Livreto "Manifesto" (Substituto Livro)</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-checkbox"><i class="fas fa-check"></i></div>
+                            <span>Game Cards (Chefe vs Líder)</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Nova Seção: Detalhamento de Funções -->
+        <section class="roles-section fade-in">
+            <h2 class="section-title">Detalhamento de Funções & Atuação</h2>
+            
+            <div class="role-grid">
+                
+                <div class="role-card">
+                    <span class="role-title">Coord. de Produção</span>
+                    <p class="role-mission">Missão: Orquestrar todas as equipes e fornecedores.</p>
+                    <p class="role-action">Atuação: Chega às 07:00, lidera o briefing geral, supervisiona todas as áreas e coordena a desmontagem.</p>
+                </div>
+
+                <div class="role-card">
+                    <span class="role-title">Credenciamento</span>
+                    <p class="role-mission">Missão: Ser a primeira impressão positiva do evento.</p>
+                    <p class="role-action">Atuação: Inicia às 07:30 para setup. Credenciamento das 08:00 às 09:15. Check-in rápido e cordial.</p>
+                </div>
+
+                <div class="role-card">
+                    <span class="role-title">A&B (Buffet)</span>
+                    <p class="role-mission">Missão: Garantir pausas energizantes e agradáveis.</p>
+                    <p class="role-action">Atuação: Welcome coffee pronto às 08:30. Montagem dos breaks 15 min antes. Reposição constante.</p>
+                </div>
+
+                <div class="role-card">
+                    <span class="role-title">Limpeza</span>
+                    <p class="role-mission">Missão: Manter o ambiente impecável.</p>
+                    <p class="role-action">Atuação: Atua nos intervalos para organizar a plenária e manter banheiros limpos. Ronda constante.</p>
+                </div>
+
+                <div class="role-card">
+                    <span class="role-title">Staff de Apoio</span>
+                    <p class="role-mission">Missão: Ser o ponto de ajuda e informação.</p>
+                    <p class="role-action">Atuação: Orienta participantes, tira dúvidas e gerencia o microfone-cubo nas sessões de Q&A.</p>
+                </div>
+
+                <div class="role-card">
+                    <span class="role-title">Suporte ao Palestrante</span>
+                    <p class="role-mission">Missão: Proporcionar uma experiência VIP ao palestrante.</p>
+                    <p class="role-action">Atuação: Recepciona, acompanha à sala VIP, passa o microfone e faz o briefing final 30 min antes.</p>
+                </div>
+
+                <div class="role-card">
+                    <span class="role-title">Produtor de Palco</span>
+                    <p class="role-mission">Missão: Garantir a fluidez e o tempo do cronograma.</p>
+                    <p class="role-action">Atuação: Fica nos bastidores, controla o tempo, sinaliza o MC e coordena as entradas e saídas do palco.</p>
+                </div>
+
+                <div class="role-card">
+                    <span class="role-title">Equipe de Audiovisual</span>
+                    <p class="role-mission">Missão: Garantir uma experiência audiovisual impecável.</p>
+                    <p class="role-action">Atuação: Responsável pela projeção, som, iluminação e cortes de câmera. Realiza testes antes do evento e opera durante todo o dia.</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Risk Matrix -->
+        <section class="risk-section fade-in">
+            <h2 class="section-title" style="color: #fff; border-color: #ff4d4d;">Matriz de Pesadelos & Mitigação</h2>
+            
+            <div class="risk-item">
+                <div class="risk-desc">
+                    <strong style="color: #ff9999;">RISCO:</strong> Livro Físico não ficar pronto a tempo (Prazo 8-9 meses).
+                    <br>
+                    <small style="color: var(--text-muted);">MITIGAÇÃO: Produzir livreto premium "Manifesto" exclusivo para o evento.</small>
+                </div>
+                <span class="risk-level level-high">ALTO</span>
+            </div>
+
+            <div class="risk-item">
+                <div class="risk-desc">
+                    <strong style="color: #ffcc80;">RISCO:</strong> Ibrahim perder energia/ritmo no palco.
+                    <br>
+                    <small style="color: var(--text-muted);">MITIGAÇÃO: Host intervém transformando palestra em Talk Show.</small>
+                </div>
+                <span class="risk-level level-medium">MÉDIO</span>
+            </div>
+
+            <div class="risk-item">
+                <div class="risk-desc">
+                    <strong style="color: #ffcc80;">RISCO:</strong> Logística do Welcome Drink (Filas/Gelo Seco).
+                    <br>
+                    <small style="color: var(--text-muted);">MITIGAÇÃO: Staff exclusivo para bar e teste de fluxo em Abril.</small>
+                </div>
+                <span class="risk-level level-medium">MÉDIO</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Live Consultoria & Ibrahim Boufleur. Desenvolvido com tecnologia AgeQuodAgis.</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem;">Documento confidencial. Uso interno exclusivo.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Animação Fade-In via IntersectionObserver
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
